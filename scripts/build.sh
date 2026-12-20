@@ -63,6 +63,7 @@ resolve_version() {
 }
 
 VERSION=$(resolve_version "$VERSION")
+MAJOR_VERSION="$(echo "$VERSION" | cut -d. -f1-2)"
 log "Using OpenWrt release: ${VERSION}"
 
 case "$TARGET" in
@@ -108,6 +109,10 @@ KEY_URL="https://qiusimons.github.io/OpenWrt-Add/keys/custom-feed.rsa.pub"
 log "Fetching feed signing key: ${KEY_URL}"
 curl -fsSL --retry 3 --retry-delay 2 "$KEY_URL" -o "${IB_DIR}/keys/custom-feed.rsa.pub" || die "Failed to download feed signing key"
 
+PW_BASE="https://master.dl.sourceforge.net/project/openwrt-passwall-build/releases/packages-${MAJOR_VERSION}/${ARCH}"
+curl -fsSL --retry 3 --retry-delay 2 "https://master.dl.sourceforge.net/project/openwrt-passwall-build/apk.pub" -o "${IB_DIR}/keys/openwrt-passwall-build.pem" || die "Failed to download PassWall signing key"
+grep -qF "$PW_BASE" "${IB_DIR}/repositories" || sed -i "1i ${PW_BASE}/passwall_packages/packages.adb\n${PW_BASE}/passwall_luci/packages.adb" "${IB_DIR}/repositories"
+
 FEED_URL="https://qiusimons.github.io/OpenWrt-Add/${ARCH}/packages.adb"
 if ! grep -qxF "$FEED_URL" "${IB_DIR}/repositories"; then
     sed -i "1i ${FEED_URL}" "${IB_DIR}/repositories"
@@ -129,9 +134,11 @@ chmod +x "${OVERLAY_DIR}/usr/bin/fuck"
 
 mkdir -p "${OVERLAY_DIR}/etc/apk/keys"
 cp -af "${IB_DIR}/keys/custom-feed.rsa.pub" "${OVERLAY_DIR}/etc/apk/keys/"
+cp -af "${IB_DIR}/keys/openwrt-passwall-build.pem" "${OVERLAY_DIR}/etc/apk/keys/"
 
 mkdir -p "${OVERLAY_DIR}/etc/apk/repositories.d"
 echo "https://qiusimons.github.io/OpenWrt-Add/${ARCH}/packages.adb" > "${OVERLAY_DIR}/etc/apk/repositories.d/customfeeds.list"
+printf '%s\n' "${PW_BASE}/passwall_packages/packages.adb" "${PW_BASE}/passwall_luci/packages.adb" >> "${OVERLAY_DIR}/etc/apk/repositories.d/customfeeds.list"
 
 if [ "$TARGET" = "rockchip" ]; then
     mkdir -p "${OVERLAY_DIR}/etc/apk"
