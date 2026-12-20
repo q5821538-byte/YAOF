@@ -17,7 +17,6 @@ luci-i18n-flowcone-zh-cn
 luci-i18n-sqm-zh-cn
 luci-i18n-arpbind-zh-cn
 luci-i18n-ap-modem-zh-cn
-luci-i18n-airconnect-zh-cn
 luci-i18n-filemanager-zh-cn
 
 # Proxy & eBPF
@@ -38,9 +37,6 @@ luci-app-flowcone
 luci-app-sqm
 luci-app-arpbind
 luci-app-ap-modem
-
-# VPN & Services
-luci-app-airconnect
 
 # System & Filesystem
 ethtool
