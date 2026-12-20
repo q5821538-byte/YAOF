@@ -12,8 +12,7 @@ luci-i18n-vantage-zh-cn
 luci-i18n-vantage-theme-zh-cn
 luci-i18n-homeproxy-zh-cn
 luci-i18n-nikki-zh-cn
-luci-i18n-honk-zh-cn
-luci-i18n-dae-zh-cn
+luci-i18n-daeuniverse-zh-cn
 luci-i18n-flowcone-zh-cn
 luci-i18n-sqm-zh-cn
 luci-i18n-natmapt-zh-cn
@@ -27,12 +26,12 @@ luci-i18n-3cat-zh-cn
 luci-i18n-airconnect-zh-cn
 luci-i18n-filemanager-zh-cn
 luci-i18n-partexp-zh-cn
+luci-i18n-vc100-zh-cn
 
 # Proxy & eBPF
 luci-app-homeproxy
 luci-app-nikki
-luci-app-honk
-luci-app-dae
+luci-app-daeuniverse
 vmlinux-btf
 luci-app-flowcone
 
@@ -42,6 +41,7 @@ luci-app-natmapt
 luci-app-bandix
 luci-app-arpbind
 luci-app-ap-modem
+luci-app-vc100
 
 # VPN & Services
 luci-proto-wireguard
@@ -56,7 +56,7 @@ luci-app-airconnect
 # System & Filesystem
 ethtool
 kmod-fs-f2fs
-kmod-tcp-bbr3
+kmod-tcp-bbr
 zram-swap
 luci-app-filemanager
 luci-app-partexp

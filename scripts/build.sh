@@ -85,13 +85,23 @@ IB_NAME="openwrt-imagebuilder-${VERSION}-${TARGET}-${SUBTARGET}.Linux-x86_64"
 IB_DIR="${WORK_DIR}/${IB_NAME}"
 
 if [ ! -d "$IB_DIR" ]; then
-    IB_ARCHIVE="${WORK_DIR}/${IB_NAME}.tar.zst"
-    IB_URL="https://downloads.openwrt.org/releases/${VERSION}/targets/${TARGET}/${SUBTARGET}/${IB_NAME}.tar.zst"
-    log "Downloading ImageBuilder: ${IB_URL}"
-    curl -fsSL --retry 3 --retry-delay 2 "$IB_URL" -o "$IB_ARCHIVE" || die "Failed to download ImageBuilder archive"
+    bash "${SCRIPT_DIR}/download-imagebuilder.sh" "$TARGET" "$SUBTARGET" "$VERSION"
+    IB_ARCHIVE="${IB_CACHE_DIR:-${ROOT_DIR}/.cache/imagebuilder}/${IB_NAME}.tar.zst"
     tar --zstd -xf "$IB_ARCHIVE" -C "$WORK_DIR"
-    rm -f "$IB_ARCHIVE"
 fi
+
+patch_imagebuilder_abi_suffix() {
+    local makefile="${IB_DIR}/Makefile"
+    local old="awk -F= '{print \$\$2; exit}'"
+    local new="awk -F= '{split(\$\$2,a,\" \"); print a[1]; exit}'"
+
+    if grep -qF -- "$old" "$makefile"; then
+        sed -i "s|$old|$new|" "$makefile"
+        log "Patched ImageBuilder Makefile to strip extra apk tags from ABI suffixes"
+    fi
+}
+
+patch_imagebuilder_abi_suffix
 
 mkdir -p "${IB_DIR}/keys"
 KEY_URL="https://qiusimons.github.io/OpenWrt-Add/keys/custom-feed.rsa.pub"
