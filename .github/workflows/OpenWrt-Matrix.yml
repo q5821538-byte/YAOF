@@ -115,7 +115,7 @@ jobs:
 
       - name: Restore ImageBuilder Archive
         id: ib-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/imagebuilder/openwrt-imagebuilder-${{ needs.setup.outputs.version }}-${{ matrix.target }}-${{ matrix.subtarget }}.Linux-x86_64.tar.zst
           key: ib-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.target }}-${{ matrix.subtarget }}-${{ needs.setup.outputs.version }}
@@ -127,7 +127,7 @@ jobs:
 
       - name: Save ImageBuilder Archive
         if: steps.ib-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/imagebuilder/openwrt-imagebuilder-${{ needs.setup.outputs.version }}-${{ matrix.target }}-${{ matrix.subtarget }}.Linux-x86_64.tar.zst
           key: ${{ steps.ib-cache.outputs.cache-primary-key }}
