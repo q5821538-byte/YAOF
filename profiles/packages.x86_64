@@ -1,5 +1,2 @@
 # Intel NIC
 kmod-igc
-
-# System
-kmod-tcp-bbr3
