@@ -45,7 +45,6 @@ luci-app-airconnect
 # System & Filesystem
 ethtool
 kmod-fs-f2fs
-kmod-tcp-bbr
 zram-swap
 luci-app-filemanager
 openssh-sftp-server
